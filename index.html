@@ -1,48 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+          content="width=device-width, initial-scale=1.0">
 
-    <title>Zentrix Services | Litematic Viewer</title>
+    <title>Zentrix Services - Litematic Viewer</title>
 
     <style>
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         html,
         body {
+            margin: 0;
+            padding: 0;
             width: 100%;
             min-height: 100%;
-            font-family: Arial, Helvetica, sans-serif;
             background: #080808;
             color: white;
+            font-family: Arial, Helvetica, sans-serif;
         }
-
-        body {
-            overflow-x: hidden;
-        }
-
-        /* =========================
-           HEADER
-        ========================= */
 
         header {
             width: 100%;
             padding: 18px 20px;
             background: #0d0d0d;
-            border-bottom: 1px solid #252525;
+            border-bottom: 1px solid #292929;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
+
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 10;
         }
 
         .logo {
@@ -55,28 +48,24 @@
             color: #ff2020;
         }
 
-        .status {
+        .online {
             font-size: 12px;
-            color: #6cff8b;
-            background: #102015;
-            border: 1px solid #1f5b2c;
-            padding: 7px 10px;
+            color: #70ff8b;
+            background: #102016;
+            border: 1px solid #245d31;
+            padding: 7px 11px;
             border-radius: 20px;
         }
 
-        /* =========================
-           HERO
-        ========================= */
-
         .hero {
             text-align: center;
-            padding: 45px 20px 30px;
+            padding: 40px 18px 25px;
         }
 
         .hero h1 {
-            font-size: clamp(30px, 8vw, 58px);
+            margin: 0 0 12px;
+            font-size: clamp(32px, 8vw, 58px);
             font-weight: 900;
-            margin-bottom: 12px;
         }
 
         .hero h1 span {
@@ -84,254 +73,104 @@
         }
 
         .hero p {
-            max-width: 650px;
             margin: auto;
-            color: #aaa;
+            max-width: 700px;
+            color: #999;
             line-height: 1.6;
-            font-size: 15px;
         }
 
-        /* =========================
-           UPLOAD AREA
-        ========================= */
+        .viewer-container {
+            width: calc(100% - 24px);
+            max-width: 1200px;
+            margin: 0 auto 35px;
 
-        .viewer-card {
-            width: min(100% - 30px, 1000px);
-            margin: 10px auto 30px;
             background: #101010;
             border: 1px solid #292929;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .viewer-top {
-            padding: 18px;
-            border-bottom: 1px solid #252525;
-        }
-
-        .viewer-top h2 {
-            font-size: 20px;
-            margin-bottom: 5px;
-        }
-
-        .viewer-top p {
-            color: #888;
-            font-size: 13px;
-        }
-
-        .upload-area {
-            margin: 20px;
-            min-height: 220px;
-            border: 2px dashed #3a3a3a;
             border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 25px;
-            transition: 0.2s;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 70px rgba(0,0,0,.5);
         }
 
-        .upload-area.dragover {
-            border-color: #ff2020;
-            background: rgba(255, 32, 32, 0.08);
+        .viewer-title {
+            padding: 18px 20px;
+            border-bottom: 1px solid #292929;
         }
 
-        .upload-icon {
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
-
-        .upload-area h3 {
+        .viewer-title h2 {
+            margin: 0 0 6px;
             font-size: 20px;
-            margin-bottom: 8px;
         }
 
-        .upload-area p {
+        .viewer-title p {
+            margin: 0;
             color: #888;
             font-size: 13px;
-            margin-bottom: 20px;
         }
 
-        #fileInput {
-            display: none;
-        }
+        /*
+        =========================================
+        REAL LITEMATIC VIEWER
+        =========================================
+        */
 
-        .upload-button {
-            display: inline-block;
-            background: #ff2020;
-            color: white;
-            font-weight: 800;
-            padding: 14px 22px;
-            border-radius: 10px;
-            cursor: pointer;
-            border: none;
-            font-size: 15px;
-            transition: 0.2s;
-        }
-
-        .upload-button:hover {
-            background: #ff3838;
-            transform: translateY(-1px);
-        }
-
-        .upload-button:active {
-            transform: scale(0.97);
-        }
-
-        /* =========================
-           FILE INFO
-        ========================= */
-
-        .file-info {
-            display: none;
-            margin: 0 20px 20px;
-            padding: 15px;
-            background: #171717;
-            border: 1px solid #292929;
-            border-radius: 12px;
-        }
-
-        .file-info.show {
-            display: block;
-        }
-
-        .file-name {
-            font-weight: 800;
-            word-break: break-all;
-        }
-
-        .file-size {
-            color: #888;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        /* =========================
-           VIEWER
-        ========================= */
-
-        .viewer {
-            position: relative;
+        .viewer-frame {
             width: 100%;
-            height: 500px;
-            background:
-                linear-gradient(
-                    45deg,
-                    #111 25%,
-                    #151515 25%,
-                    #151515 50%,
-                    #111 50%,
-                    #111 75%,
-                    #151515 75%
-                );
-            background-size: 40px 40px;
-            border-top: 1px solid #252525;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            height: 750px;
+            border: 0;
+            display: block;
+            background: #111;
         }
 
-        .viewer-placeholder {
-            text-align: center;
-            color: #777;
-            padding: 25px;
-        }
+        .instructions {
+            width: calc(100% - 24px);
+            max-width: 1200px;
 
-        .viewer-placeholder .cube {
-            font-size: 70px;
-            margin-bottom: 15px;
-        }
+            margin: 0 auto 35px;
 
-        .viewer-placeholder h3 {
-            color: white;
-            margin-bottom: 8px;
-        }
-
-        /* =========================
-           CONTROLS
-        ========================= */
-
-        .controls {
-            display: flex;
-            gap: 10px;
-            padding: 15px;
-            flex-wrap: wrap;
-            border-top: 1px solid #252525;
-        }
-
-        .control-button {
-            flex: 1;
-            min-width: 120px;
-            padding: 12px;
-            background: #1a1a1a;
-            border: 1px solid #303030;
-            color: white;
-            border-radius: 9px;
-            cursor: pointer;
-            font-weight: 700;
-        }
-
-        .control-button:hover {
-            background: #242424;
-        }
-
-        /* =========================
-           INFO CARDS
-        ========================= */
-
-        .features {
-            width: min(100% - 30px, 1000px);
-            margin: 0 auto 50px;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns:
+                repeat(3, 1fr);
+
             gap: 15px;
         }
 
-        .feature {
+        .card {
             background: #101010;
-            border: 1px solid #252525;
+            border: 1px solid #292929;
             border-radius: 14px;
             padding: 20px;
         }
 
-        .feature-icon {
+        .card-icon {
             font-size: 30px;
             margin-bottom: 10px;
         }
 
-        .feature h3 {
-            margin-bottom: 7px;
+        .card h3 {
+            margin: 0 0 8px;
         }
 
-        .feature p {
+        .card p {
+            margin: 0;
             color: #888;
             font-size: 13px;
             line-height: 1.5;
         }
 
-        /* =========================
-           FOOTER
-        ========================= */
-
         footer {
             text-align: center;
             padding: 30px 20px;
+            border-top: 1px solid #222;
             color: #666;
-            border-top: 1px solid #202020;
             font-size: 13px;
         }
 
         footer strong {
             color: white;
         }
-
-        /* =========================
-           MOBILE
-        ========================= */
 
         @media (max-width: 700px) {
 
@@ -344,34 +183,25 @@
             }
 
             .hero {
-                padding: 35px 15px 25px;
+                padding: 32px 15px 22px;
             }
 
-            .viewer-card {
-                width: calc(100% - 20px);
-                border-radius: 14px;
+            .viewer-container {
+                width: calc(100% - 12px);
+                border-radius: 12px;
             }
 
-            .upload-area {
-                margin: 12px;
-                min-height: 200px;
+            .viewer-frame {
+                height: 650px;
             }
 
-            .viewer {
-                height: 420px;
-            }
-
-            .features {
+            .instructions {
                 width: calc(100% - 20px);
                 grid-template-columns: 1fr;
             }
 
-            .controls {
-                padding: 10px;
-            }
-
-            .control-button {
-                min-width: calc(50% - 5px);
+            .card {
+                padding: 18px;
             }
         }
     </style>
@@ -380,13 +210,15 @@
 <body>
 
 <header>
+
     <div class="logo">
         ZENTRIX <span>SERVICES</span>
     </div>
 
-    <div class="status">
+    <div class="online">
         ● ONLINE
     </div>
+
 </header>
 
 
@@ -397,166 +229,95 @@
     </h1>
 
     <p>
-        Upload your Minecraft Litematica schematic and preview your build
-        directly from your phone or computer.
+        Upload your Minecraft Litematica schematic and
+        view your build in 3D directly from your phone
+        or computer.
     </p>
 
 </section>
 
 
-<main class="viewer-card">
+<div class="viewer-container">
 
-    <div class="viewer-top">
-        <h2>🧱 Schematic Viewer</h2>
+    <div class="viewer-title">
 
-        <p>
-            Select a .litematic file from your device.
-        </p>
-    </div>
-
-
-    <div
-        class="upload-area"
-        id="uploadArea"
-    >
-
-        <div class="upload-icon">
-            📁
-        </div>
-
-        <h3>
-            Upload your Litematic
-        </h3>
+        <h2>
+            🧱 Zentrix 3D Schematic Viewer
+        </h2>
 
         <p>
-            Choose a .litematic file from your phone or computer.
+            Upload a .litematic file using the viewer below.
         </p>
 
-        <label
-            class="upload-button"
-            for="fileInput"
-        >
-            Choose Litematic
-        </label>
-
-        <input
-            id="fileInput"
-            type="file"
-            accept=".litematic"
-        >
-
     </div>
 
 
-    <div
-        class="file-info"
-        id="fileInfo"
-    >
+    <!--
+        REAL LITEMATIC VIEWER
+    -->
 
-        <div
-            class="file-name"
-            id="fileName"
-        ></div>
+    <iframe
+        class="viewer-frame"
+        src="https://undecentions.github.io/litematic-viewer/"
+        title="Zentrix Litematic 3D Viewer"
+        allowfullscreen>
+    </iframe>
 
-        <div
-            class="file-size"
-            id="fileSize"
-        ></div>
-
-    </div>
+</div>
 
 
-    <div class="viewer">
+<section class="instructions">
 
-        <div class="viewer-placeholder">
+    <div class="card">
 
-            <div class="cube">
-                🧱
-            </div>
-
-            <h3>
-                3D Viewer
-            </h3>
-
-            <p>
-                Upload a Litematic to begin.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div class="controls">
-
-        <button
-            class="control-button"
-            onclick="resetViewer()"
-        >
-            🔄 Reset View
-        </button>
-
-        <button
-            class="control-button"
-            onclick="fullscreenViewer()"
-        >
-            ⛶ Fullscreen
-        </button>
-
-    </div>
-
-</main>
-
-
-<section class="features">
-
-    <div class="feature">
-
-        <div class="feature-icon">
+        <div class="card-icon">
             📱
         </div>
 
         <h3>
-            Phone Friendly
+            Phone Support
         </h3>
 
         <p>
-            Designed to work on Android, iPhone, tablets and desktop.
+            The viewer supports touch controls,
+            so you can use it directly from your
+            Android or iPhone.
         </p>
 
     </div>
 
 
-    <div class="feature">
+    <div class="card">
 
-        <div class="feature-icon">
+        <div class="card-icon">
             🧱
         </div>
 
         <h3>
-            Litematic Support
+            Litematic Files
         </h3>
 
         <p>
-            Upload Minecraft Litematica .litematic schematic files.
+            Upload your .litematic schematic and
+            view the Minecraft structure in 3D.
         </p>
 
     </div>
 
 
-    <div class="feature">
+    <div class="card">
 
-        <div class="feature-icon">
-            🔒
+        <div class="card-icon">
+            🔄
         </div>
 
         <h3>
-            Local Files
+            Explore Your Build
         </h3>
 
         <p>
-            Your selected file stays in your browser unless a viewer
-            specifically needs to request external resources.
+            Rotate, move and zoom around your
+            schematic to inspect the build.
         </p>
 
     </div>
@@ -570,222 +331,10 @@
 
     <br><br>
 
-    Minecraft schematic tools and services.
+    Minecraft Services &bull; Litematic Tools
 
 </footer>
 
-
-<script>
-
-    const fileInput =
-        document.getElementById("fileInput");
-
-    const uploadArea =
-        document.getElementById("uploadArea");
-
-    const fileInfo =
-        document.getElementById("fileInfo");
-
-    const fileName =
-        document.getElementById("fileName");
-
-    const fileSize =
-        document.getElementById("fileSize");
-
-
-    /*
-    ==========================================
-    FILE UPLOAD
-    ==========================================
-    */
-
-    fileInput.addEventListener(
-        "change",
-        function () {
-
-            if (!this.files || !this.files.length) {
-                return;
-            }
-
-            handleFile(this.files[0]);
-
-        }
-    );
-
-
-    /*
-    ==========================================
-    DRAG & DROP
-    ==========================================
-    */
-
-    uploadArea.addEventListener(
-        "dragover",
-        function (event) {
-
-            event.preventDefault();
-
-            uploadArea.classList.add("dragover");
-
-        }
-    );
-
-
-    uploadArea.addEventListener(
-        "dragleave",
-        function () {
-
-            uploadArea.classList.remove("dragover");
-
-        }
-    );
-
-
-    uploadArea.addEventListener(
-        "drop",
-        function (event) {
-
-            event.preventDefault();
-
-            uploadArea.classList.remove("dragover");
-
-            const files = event.dataTransfer.files;
-
-            if (!files || !files.length) {
-                return;
-            }
-
-            handleFile(files[0]);
-
-        }
-    );
-
-
-    /*
-    ==========================================
-    PROCESS FILE
-    ==========================================
-    */
-
-    function handleFile(file) {
-
-        const name =
-            file.name.toLowerCase();
-
-        if (!name.endsWith(".litematic")) {
-
-            alert(
-                "Please select a .litematic file."
-            );
-
-            return;
-        }
-
-
-        fileName.textContent =
-            "📄 " + file.name;
-
-
-        fileSize.textContent =
-            formatFileSize(file.size);
-
-
-        fileInfo.classList.add("show");
-
-
-        /*
-        IMPORTANT:
-        The actual Litematic parser/3D renderer
-        is not included in this single-page shell.
-        */
-
-        alert(
-            "Litematic selected successfully! " +
-            "The next step is connecting the real 3D Litematic renderer."
-        );
-
-    }
-
-
-    /*
-    ==========================================
-    FILE SIZE
-    ==========================================
-    */
-
-    function formatFileSize(bytes) {
-
-        if (bytes < 1024) {
-            return bytes + " B";
-        }
-
-        if (bytes < 1024 * 1024) {
-            return (
-                (bytes / 1024).toFixed(2)
-                + " KB"
-            );
-        }
-
-        return (
-            (bytes / (1024 * 1024)).toFixed(2)
-            + " MB"
-        );
-
-    }
-
-
-    /*
-    ==========================================
-    RESET
-    ==========================================
-    */
-
-    function resetViewer() {
-
-        fileInput.value = "";
-
-        fileInfo.classList.remove("show");
-
-        fileName.textContent = "";
-
-        fileSize.textContent = "";
-
-        alert(
-            "Viewer reset."
-        );
-
-    }
-
-
-    /*
-    ==========================================
-    FULLSCREEN
-    ==========================================
-    */
-
-    function fullscreenViewer() {
-
-        const viewer =
-            document.querySelector(".viewer");
-
-        if (!document.fullscreenElement) {
-
-            viewer.requestFullscreen()
-                .catch(() => {
-                    alert(
-                        "Fullscreen isn't available on this device."
-                    );
-                });
-
-        } else {
-
-            document.exitFullscreen();
-
-        }
-
-    }
-
-</script>
 
 </body>
 </html>
