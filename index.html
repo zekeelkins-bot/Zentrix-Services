@@ -2,11 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
 <title>Zentrix Services | DonutSMP</title>
 
 <style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -18,50 +27,98 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
     background: #050507;
-    color: #fff;
+
+    color: white;
+
+    min-height: 100vh;
+
     overflow-x: hidden;
 }
 
-/* BACKGROUND */
+
+/* =========================================================
+   ANIMATED BACKGROUND
+========================================================= */
 
 body::before {
+
     content: "";
+
     position: fixed;
+
     inset: 0;
-    z-index: -2;
+
+    z-index: -5;
 
     background:
+
         radial-gradient(
             circle at 15% 15%,
-            rgba(255, 25, 80, 0.18),
-            transparent 28%
-        ),
-        radial-gradient(
-            circle at 85% 20%,
-            rgba(140, 60, 255, 0.15),
+            rgba(255, 20, 80, 0.18),
             transparent 30%
         ),
+
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(145, 50, 255, 0.18),
+            transparent 30%
+        ),
+
         radial-gradient(
             circle at 50% 90%,
             rgba(255, 20, 80, 0.08),
             transparent 35%
         );
+
+    animation:
+        backgroundMove 10s ease-in-out infinite alternate;
 }
 
+
+@keyframes backgroundMove {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+
+}
+
+
+/* =========================================================
+   GRID BACKGROUND
+========================================================= */
+
 body::after {
+
     content: "";
+
     position: fixed;
+
     inset: 0;
-    z-index: -1;
-    opacity: .4;
+
+    z-index: -4;
+
+    pointer-events: none;
+
+    opacity: .35;
 
     background-image:
+
         linear-gradient(
             rgba(255,255,255,.025) 1px,
             transparent 1px
         ),
+
         linear-gradient(
             90deg,
             rgba(255,255,255,.025) 1px,
@@ -69,40 +126,59 @@ body::after {
         );
 
     background-size: 45px 45px;
-
-    mask-image: linear-gradient(
-        to bottom,
-        black,
-        transparent 90%
-    );
 }
 
-/* NAVBAR */
+
+/* =========================================================
+   NAVBAR
+========================================================= */
 
 .navbar {
+
     position: fixed;
+
     top: 0;
+
     left: 0;
+
     width: 100%;
+
     height: 72px;
 
+    z-index: 1000;
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
 
-    padding: 0 7%;
+    padding:
+        0 7%;
 
-    background: rgba(5,5,7,.72);
-    backdrop-filter: blur(18px);
+    background:
+        rgba(5,5,7,.78);
 
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    backdrop-filter:
+        blur(20px);
 
-    z-index: 1000;
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.08);
 }
 
+
+/* LOGO */
+
 .logo {
-    font-size: 22px;
-    font-weight: 900;
+
+    font-size: 21px;
+
+    font-weight: 1000;
+
     letter-spacing: 4px;
 
     background:
@@ -116,79 +192,167 @@ body::after {
     background-size: 200% auto;
 
     -webkit-background-clip: text;
+
     -webkit-text-fill-color: transparent;
 
-    animation: logoMove 4s linear infinite;
+    animation:
+        logoAnimation 4s linear infinite;
 }
 
-@keyframes logoMove {
+
+@keyframes logoAnimation {
+
     to {
         background-position: 200%;
     }
+
 }
+
+
+/* NAVIGATION */
 
 .nav-links {
+
     display: flex;
-    gap: 28px;
+
+    gap: 25px;
 }
 
-.nav-links a {
-    color: #888;
-    text-decoration: none;
+
+.nav-links button {
+
+    border: none;
+
+    background: transparent;
+
+    color: #777;
+
     font-size: 14px;
+
+    cursor: pointer;
+
     transition: .3s;
 }
 
-.nav-links a:hover {
-    color: #fff;
+
+.nav-links button:hover {
+
+    color: white;
+
 }
 
-/* HERO */
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+.page {
+
+    display: none;
+}
+
+
+.page.active {
+
+    display: block;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
 
 .hero {
+
     min-height: 100vh;
 
     display: flex;
+
     justify-content: center;
+
     align-items: center;
 
     text-align: center;
 
-    padding: 120px 20px 80px;
-
-    position: relative;
+    padding:
+        120px 20px 80px;
 }
+
 
 .hero-content {
-    max-width: 950px;
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    animation:
+        heroAppear 1s ease;
 }
+
+
+@keyframes heroAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* ONLINE BADGE */
 
 .badge {
+
     display: inline-flex;
+
     align-items: center;
-    gap: 8px;
 
-    padding: 9px 17px;
+    gap: 9px;
 
-    border-radius: 999px;
+    padding:
+        9px 17px;
 
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.1);
+    border-radius:
+        999px;
 
-    color: #aaa;
+    background:
+        rgba(255,255,255,.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    color: #888;
 
     font-size: 11px;
-    text-transform: uppercase;
+
     letter-spacing: 2px;
 
-    margin-bottom: 25px;
+    text-transform: uppercase;
 
-    box-shadow:
-        0 0 30px rgba(255,20,80,.05);
+    margin-bottom: 25px;
 }
 
+
 .badge-dot {
+
     width: 7px;
+
     height: 7px;
 
     border-radius: 50%;
@@ -196,97 +360,137 @@ body::after {
     background: #38ff8a;
 
     box-shadow:
-        0 0 12px #38ff8a;
+        0 0 15px
+        #38ff8a;
+
+    animation:
+        pulse 1.7s infinite;
 }
 
-.hero h1 {
-    font-size: clamp(60px, 12vw, 125px);
-    line-height: .88;
 
-    letter-spacing: -7px;
+@keyframes pulse {
+
+    50% {
+        transform: scale(1.5);
+
+        opacity: .5;
+    }
+
+}
+
+
+/* HERO TITLE */
+
+.hero h1 {
+
+    font-size:
+        clamp(
+            65px,
+            14vw,
+            145px
+        );
+
+    line-height: .85;
+
+    letter-spacing:
+        -9px;
 
     font-weight: 1000;
 
     background:
         linear-gradient(
             135deg,
-            #fff 10%,
-            #ff174f 42%,
-            #a855f7 65%,
-            #fff 90%
+            #ffffff,
+            #ff174f,
+            #a855f7,
+            #ffffff
         );
 
-    background-size: 300% auto;
+    background-size:
+        300% auto;
 
     -webkit-background-clip: text;
+
     -webkit-text-fill-color: transparent;
 
-    animation: titleMove 6s linear infinite;
-
-    filter:
-        drop-shadow(
-            0 0 35px
-            rgba(255,20,80,.18)
-        );
+    animation:
+        titleAnimation 6s linear infinite;
 }
 
-@keyframes titleMove {
+
+@keyframes titleAnimation {
+
     to {
         background-position: 300%;
     }
+
 }
+
+
+/* SUBTITLE */
 
 .hero-subtitle {
+
+    margin-top: 30px;
+
     color: #777;
 
-    margin-top: 28px;
+    font-size: 13px;
 
-    font-size: 14px;
-
-    line-height: 1.8;
-
-    text-transform: uppercase;
+    line-height: 1.9;
 
     letter-spacing: 3px;
+
+    text-transform: uppercase;
 }
 
+
+/* BUTTONS */
+
 .hero-buttons {
+
     display: flex;
 
     justify-content: center;
 
-    gap: 13px;
-
     flex-wrap: wrap;
 
-    margin-top: 35px;
+    gap: 13px;
+
+    margin-top: 38px;
 }
 
+
 .button {
+
     min-height: 53px;
 
-    padding: 0 26px;
+    padding:
+        0 27px;
 
     display: inline-flex;
 
-    align-items: center;
     justify-content: center;
+
+    align-items: center;
 
     border-radius: 14px;
 
-    text-decoration: none;
+    border: none;
 
-    font-weight: 800;
+    font-weight: 900;
 
     font-size: 14px;
 
-    transition: .3s;
-
     cursor: pointer;
+
+    transition: .3s;
 }
 
-.primary-button {
-    color: #fff;
+
+.primary {
+
+    color: white;
 
     background:
         linear-gradient(
@@ -296,11 +500,13 @@ body::after {
         );
 
     box-shadow:
-        0 0 35px
-        rgba(255,20,80,.18);
+        0 0 40px
+        rgba(255,20,80,.2);
 }
 
-.secondary-button {
+
+.secondary {
+
     color: #ddd;
 
     background:
@@ -311,231 +517,98 @@ body::after {
         rgba(255,255,255,.1);
 }
 
+
 .button:hover {
-    transform: translateY(-5px);
+
+    transform:
+        translateY(-6px)
+        scale(1.02);
 }
 
-/* FLOATING LIGHTS */
 
-.glow {
-    position: absolute;
-
-    width: 250px;
-    height: 250px;
-
-    border-radius: 50%;
-
-    filter: blur(80px);
-
-    opacity: .12;
-
-    pointer-events: none;
-}
-
-.glow.one {
-    background: #ff174f;
-    left: -100px;
-    top: 30%;
-    animation: floatOne 7s ease-in-out infinite;
-}
-
-.glow.two {
-    background: #a855f7;
-    right: -100px;
-    top: 20%;
-    animation: floatTwo 8s ease-in-out infinite;
-}
-
-@keyframes floatOne {
-    50% {
-        transform: translate(80px,-50px);
-    }
-}
-
-@keyframes floatTwo {
-    50% {
-        transform: translate(-70px,60px);
-    }
-}
-
-/* CONTAINER */
+/* =========================================================
+   CONTAINER
+========================================================= */
 
 .container {
-    width: min(1080px, 92%);
+
+    width:
+        min(
+            1080px,
+            92%
+        );
+
     margin: auto;
 }
 
-/* STATS */
 
-.stats-section {
-    padding: 80px 0 110px;
-}
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
 
-.section-heading {
-    text-align: center;
-
-    font-size: clamp(32px, 6vw, 48px);
-
-    font-weight: 900;
-
-    margin-bottom: 12px;
-}
-
-.section-heading span {
-    color: #ff174f;
-}
-
-.section-description {
-    text-align: center;
-
-    color: #666;
-
-    font-size: 14px;
-
-    margin-bottom: 30px;
-}
-
-.stats-toggle {
-    width: 100%;
-
-    padding: 20px 22px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    color: white;
-
-    background:
-        rgba(255,255,255,.045);
-
-    border:
-        1px solid
-        rgba(255,255,255,.09);
-
-    border-radius: 17px;
-
-    cursor: pointer;
-
-    font-size: 14px;
-
-    transition: .3s;
-}
-
-.stats-toggle:hover {
-    border-color: rgba(255,23,79,.5);
-}
-
-.stats-toggle-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.arrow {
-    transition: .3s;
-}
-
-.stats {
-    display: none;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 15px;
-
-    margin-top: 15px;
-}
-
-.stats.open {
-    display: grid;
-}
-
-.stat {
-    padding: 30px 20px;
+.heading {
 
     text-align: center;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.065),
-            rgba(255,255,255,.025)
+    font-size:
+        clamp(
+            34px,
+            6vw,
+            52px
         );
-
-    border:
-        1px solid
-        rgba(255,255,255,.08);
-
-    border-radius: 21px;
-
-    transition: .3s;
-}
-
-.stat:hover {
-    transform: translateY(-7px);
-
-    border-color:
-        rgba(255,23,79,.45);
-
-    box-shadow:
-        0 20px 50px
-        rgba(255,20,80,.07);
-}
-
-.stat-icon {
-    font-size: 31px;
-}
-
-.stat-number {
-    margin-top: 10px;
-
-    font-size: 37px;
 
     font-weight: 1000;
 
-    background:
-        linear-gradient(
-            135deg,
-            white,
-            #ff174f
-        );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
 }
 
-.stat-label {
-    margin-top: 8px;
+
+.heading span {
+
+    color: #ff174f;
+
+}
+
+
+.description {
+
+    text-align: center;
 
     color: #666;
 
-    font-size: 10px;
+    font-size: 14px;
 
-    text-transform: uppercase;
-
-    letter-spacing: 2px;
+    margin-bottom: 35px;
 }
 
-/* SERVICES */
+
+/* =========================================================
+   SERVICES
+========================================================= */
 
 .services-section {
-    padding-bottom: 120px;
+
+    padding:
+        90px 0 130px;
 }
 
-.services-grid {
+
+.services {
+
     display: grid;
 
     grid-template-columns:
-        repeat(3, 1fr);
+        repeat(3,1fr);
 
     gap: 18px;
 
     margin-top: 35px;
 }
 
-.service-card {
-    min-height: 230px;
+
+.service {
+
+    min-height: 235px;
 
     padding: 30px;
 
@@ -545,7 +618,7 @@ body::after {
         linear-gradient(
             145deg,
             rgba(255,255,255,.065),
-            rgba(255,255,255,.025)
+            rgba(255,255,255,.02)
         );
 
     border:
@@ -559,48 +632,62 @@ body::after {
     overflow: hidden;
 }
 
-.service-card::before {
+
+.service::before {
+
     content: "";
 
     position: absolute;
 
-    width: 130px;
-    height: 130px;
+    width: 120px;
+
+    height: 120px;
+
+    top: -60px;
+
+    right: -60px;
 
     border-radius: 50%;
 
-    background: #ff174f;
+    background:
+        rgba(255,23,79,.15);
 
-    filter: blur(80px);
-
-    opacity: .06;
-
-    right: -40px;
-    bottom: -40px;
+    filter:
+        blur(30px);
 }
 
-.service-card:hover {
-    transform: translateY(-8px);
+
+.service:hover {
+
+    transform:
+        translateY(-9px);
 
     border-color:
-        rgba(255,23,79,.45);
+        rgba(255,23,79,.5);
 
     box-shadow:
-        0 25px 70px
-        rgba(0,0,0,.25);
+        0 20px 50px
+        rgba(0,0,0,.3);
 }
+
 
 .service-icon {
-    font-size: 38px;
 
-    margin-bottom: 17px;
+    font-size: 40px;
+
+    margin-bottom: 18px;
 }
 
-.service-card h3 {
+
+.service h3 {
+
     font-size: 21px;
+
 }
 
-.service-card p {
+
+.service p {
+
     color: #777;
 
     line-height: 1.65;
@@ -610,30 +697,607 @@ body::after {
     margin-top: 10px;
 }
 
-.service-link {
-    display: inline-block;
 
-    color: #fff;
-
-    text-decoration: none;
-
-    font-size: 13px;
-
-    font-weight: bold;
+.service-button {
 
     margin-top: 20px;
+
+    padding:
+        10px 15px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: 800;
+
+    transition: .3s;
 }
 
-.service-link:hover {
-    color: #ff174f;
+
+.service-button:hover {
+
+    background:
+        #ff174f;
+
+    border-color:
+        #ff174f;
 }
 
-/* FOOTER */
 
-footer {
+/* =========================================================
+   CALCULATIONS PAGE
+========================================================= */
+
+.calculations {
+
+    min-height: 100vh;
+
+    padding:
+        125px 0 90px;
+}
+
+
+.calc-heading {
+
     text-align: center;
 
-    padding: 50px 20px;
+    margin-bottom: 40px;
+}
+
+
+.calc-heading h1 {
+
+    font-size:
+        clamp(
+            50px,
+            9vw,
+            85px
+        );
+
+    letter-spacing:
+        -5px;
+
+    font-weight: 1000;
+
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            #ff174f,
+            #a855f7
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.calc-heading p {
+
+    color: #777;
+
+    margin-top: 15px;
+}
+
+
+/* TABS */
+
+.tabs {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+
+.tab {
+
+    padding:
+        12px 20px;
+
+    border-radius:
+        999px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: #888;
+
+    cursor: pointer;
+
+    font-weight: 800;
+
+    transition: .3s;
+}
+
+
+.tab:hover {
+
+    color: white;
+
+}
+
+
+.tab.active {
+
+    color: white;
+
+    background:
+        #ff174f;
+
+    border-color:
+        #ff174f;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,23,79,.2);
+}
+
+
+/* PANELS */
+
+.panel {
+
+    display: none;
+
+}
+
+
+.panel.active {
+
+    display: block;
+
+    animation:
+        panelAppear .35s ease;
+}
+
+
+@keyframes panelAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* CARD */
+
+.card {
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.065),
+            rgba(255,255,255,.02)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    box-shadow:
+        0 20px 70px
+        rgba(0,0,0,.2);
+}
+
+
+.card h2 {
+
+    font-size: 27px;
+
+}
+
+
+.card > p {
+
+    color: #777;
+
+    line-height: 1.7;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   FARM CALCULATIONS
+========================================================= */
+
+.farms {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 15px;
+
+    margin-top: 28px;
+}
+
+
+.farm {
+
+    padding: 22px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    transition: .3s;
+}
+
+
+.farm:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(255,23,79,.6);
+
+    background:
+        rgba(255,23,79,.05);
+}
+
+
+.farm-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.farm-name {
+
+    font-weight: 900;
+
+}
+
+
+.farm-price {
+
+    color: #55ff98;
+
+    font-weight: 900;
+
+    white-space: nowrap;
+}
+
+
+.farm-description {
+
+    color: #666;
+
+    font-size: 12px;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   DIGGING CALCULATOR
+========================================================= */
+
+.input-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 14px;
+
+    margin-top: 27px;
+}
+
+
+label {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 11px;
+
+    margin-bottom: 7px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+input {
+
+    width: 100%;
+
+    height: 50px;
+
+    border-radius: 11px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    background:
+        rgba(0,0,0,.35);
+
+    color: white;
+
+    padding:
+        0 14px;
+
+    outline: none;
+
+    font-size: 15px;
+
+}
+
+
+input:focus {
+
+    border-color:
+        #ff174f;
+
+    box-shadow:
+        0 0 20px
+        rgba(255,23,79,.1);
+}
+
+
+/* RESULT */
+
+.result {
+
+    margin-top: 20px;
+
+    padding: 21px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255,23,79,.055);
+
+    border:
+        1px solid
+        rgba(255,23,79,.13);
+}
+
+
+.row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding:
+        8px 0;
+
+    color: #777;
+}
+
+
+.row strong {
+
+    color: white;
+
+}
+
+
+.final {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 10px;
+
+    padding-top: 15px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.1);
+
+    font-size: 19px;
+
+    font-weight: 1000;
+}
+
+
+.final strong {
+
+    color: #ff174f;
+
+}
+
+
+/* =========================================================
+   SCHEMATIC VIEW
+========================================================= */
+
+.viewer {
+
+    margin-top: 25px;
+
+    min-height: 450px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(130,40,255,.17),
+            transparent 55%
+        ),
+
+        #07070b;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+}
+
+
+.viewer-icon {
+
+    font-size: 65px;
+
+    margin-bottom: 15px;
+
+    animation:
+        floatIcon 3s ease-in-out infinite;
+}
+
+
+@keyframes floatIcon {
+
+    50% {
+
+        transform:
+            translateY(-10px)
+            rotate(3deg);
+
+    }
+
+}
+
+
+.viewer h2 {
+
+    font-size: 30px;
+
+}
+
+
+.viewer p {
+
+    max-width: 550px;
+
+    margin:
+        10px auto 20px;
+
+    color: #777;
+
+    line-height: 1.6;
+}
+
+
+.upload {
+
+    display: inline-flex;
+
+    padding:
+        14px 22px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff174f,
+            #a855f7
+        );
+
+    cursor: pointer;
+
+    font-weight: 900;
+
+    transition: .3s;
+}
+
+
+.upload:hover {
+
+    transform:
+        translateY(-4px);
+}
+
+
+#file {
+
+    display: none;
+}
+
+
+#fileName {
+
+    margin-top: 15px;
+
+    color: #999;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    text-align: center;
+
+    padding:
+        45px 20px;
 
     color: #555;
 
@@ -642,114 +1306,276 @@ footer {
         rgba(255,255,255,.07);
 
     font-size: 13px;
-
-    line-height: 1.8;
 }
 
+
 footer strong {
+
     color: #ff174f;
 }
 
-/* MOBILE */
 
-@media (max-width: 750px) {
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width: 750px) {
+
 
     .navbar {
-        padding: 0 5%;
+
+        height: 65px;
+
+        padding:
+            0 5%;
     }
+
+
+    .logo {
+
+        font-size: 17px;
+
+        letter-spacing: 3px;
+    }
+
 
     .nav-links {
-        display: none;
+
+        gap: 10px;
     }
+
+
+    .nav-links button {
+
+        font-size: 10px;
+    }
+
 
     .hero {
-        padding-top: 110px;
+
+        padding-top:
+            110px;
     }
+
 
     .hero h1 {
-        font-size: 67px;
-        letter-spacing: -4px;
+
+        font-size: 68px;
+
+        letter-spacing:
+            -5px;
     }
+
 
     .hero-subtitle {
+
         font-size: 10px;
-        letter-spacing: 2px;
+
+        letter-spacing:
+            2px;
     }
+
 
     .hero-buttons {
-        flex-direction: column;
-    }
 
-    .button {
+        flex-direction: column;
+
         width: 100%;
     }
 
-    .stats {
-        grid-template-columns: 1fr;
+
+    .button {
+
+        width: 100%;
     }
 
-    .services-grid {
-        grid-template-columns: 1fr;
+
+    .services {
+
+        grid-template-columns:
+            1fr;
     }
+
+
+    .farms {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .farm-title {
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+
+
+    .input-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .card {
+
+        padding:
+            20px;
+    }
+
+
+    .viewer {
+
+        min-height:
+            380px;
+    }
+
+
+    .calc-heading h1 {
+
+        letter-spacing:
+            -3px;
+    }
+
 }
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media(max-width: 420px) {
+
+    .nav-links {
+
+        gap: 7px;
+    }
+
+
+    .nav-links button {
+
+        font-size: 9px;
+    }
+
+
+    .hero h1 {
+
+        font-size: 59px;
+    }
+
+
+    .heading {
+
+        font-size: 34px;
+    }
+
+}
+
 </style>
 </head>
 
+
 <body>
+
+
+<!-- =======================================================
+     NAVIGATION
+======================================================= -->
 
 <nav class="navbar">
 
-    <div class="logo">
+    <div
+        class="logo"
+        onclick="showHome()"
+        style="cursor:pointer;"
+    >
         ZENTRIX
     </div>
 
+
     <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#stats">Stats</a>
-        <a href="#services">Services</a>
-        <a href="calculations.html">Calculations</a>
+
+        <button
+            onclick="showHome()"
+        >
+            Home
+        </button>
+
+
+        <button
+            onclick="showCalculations()"
+        >
+            Calculations
+        </button>
+
     </div>
 
 </nav>
 
 
-<section class="hero" id="home">
 
-    <div class="glow one"></div>
-    <div class="glow two"></div>
+<!-- =======================================================
+     HOME PAGE
+======================================================= -->
+
+<div
+    id="home"
+    class="page active"
+>
+
+
+<section class="hero">
 
     <div class="hero-content">
 
+
         <div class="badge">
+
             <span class="badge-dot"></span>
+
             DonutSMP Services
+
         </div>
+
 
         <h1>
             ZENTRIX
         </h1>
 
+
         <p class="hero-subtitle">
-            Professional Minecraft Services
+
+            Professional DonutSMP Services
+
             <br>
-            Built for DonutSMP
+
+            Built for builders, diggers & farmers
+
         </p>
+
 
         <div class="hero-buttons">
 
-            <a
-                href="calculations.html"
-                class="button primary-button"
-            >
-                🧮 Calculations
-            </a>
 
-            <a
-                href="#services"
-                class="button secondary-button"
+            <button
+                class="button primary"
+                onclick="showCalculations()"
             >
-                🛠️ Services
-            </a>
+                🧮 Open Calculations
+            </button>
+
+
+            <button
+                class="button secondary"
+                onclick="scrollToServices()"
+            >
+                ⚡ Explore Services
+            </button>
+
 
         </div>
 
@@ -758,198 +1584,475 @@ footer strong {
 </section>
 
 
-<section class="stats-section" id="stats">
 
-    <div class="container">
-
-        <h2 class="section-heading">
-            Server <span>Stats</span>
-        </h2>
-
-        <p class="section-description">
-            Click below to view the current server statistics.
-        </p>
-
-        <button
-            class="stats-toggle"
-            onclick="toggleStats()"
-        >
-
-            <span class="stats-toggle-left">
-                📊
-                View Server Statistics
-            </span>
-
-            <span
-                class="arrow"
-                id="arrow"
-            >
-                ▼
-            </span>
-
-        </button>
-
-        <div
-            class="stats"
-            id="statsBox"
-        >
-
-            <div class="stat">
-
-                <div class="stat-icon">
-                    👥
-                </div>
-
-                <div
-                    class="stat-number"
-                    data-target="1250"
-                >
-                    0
-                </div>
-
-                <div class="stat-label">
-                    Server Members
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <div class="stat-icon">
-                    🟢
-                </div>
-
-                <div
-                    class="stat-number"
-                    data-target="184"
-                >
-                    0
-                </div>
-
-                <div class="stat-label">
-                    Online Players
-                </div>
-
-            </div>
-
-
-            <div class="stat">
-
-                <div class="stat-icon">
-                    🛠️
-                </div>
-
-                <div
-                    class="stat-number"
-                    data-target="89"
-                >
-                    0
-                </div>
-
-                <div class="stat-label">
-                    Projects Completed
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
+<!-- =======================================================
+     SERVICES
+======================================================= -->
 
 <section
-    class="services-section"
     id="services"
+    class="services-section"
 >
 
-    <div class="container">
+<div class="container">
 
-        <h2 class="section-heading">
-            Zentrix <span>Services</span>
-        </h2>
 
-        <p class="section-description">
-            Tools and services for DonutSMP players.
+    <h2 class="heading">
+
+        Zentrix
+        <span>
+            Services
+        </span>
+
+    </h2>
+
+
+    <p class="description">
+
+        Tools and services designed for DonutSMP.
+
+    </p>
+
+
+
+    <div class="services">
+
+
+        <!-- FARM -->
+
+        <div class="service">
+
+            <div class="service-icon">
+                🌾
+            </div>
+
+
+            <h3>
+                Farm Pricing
+            </h3>
+
+
+            <p>
+                Calculate farm prices and
+                compare different farm builds.
+            </p>
+
+
+            <button
+                class="service-button"
+                onclick="openFarmCalculations()"
+            >
+                Open Calculator →
+            </button>
+
+        </div>
+
+
+
+        <!-- DIGGING -->
+
+        <div class="service">
+
+            <div class="service-icon">
+                ⛏️
+            </div>
+
+
+            <h3>
+                Digging Calculations
+            </h3>
+
+
+            <p>
+                Calculate digging costs based
+                on length, height and width.
+            </p>
+
+
+            <button
+                class="service-button"
+                onclick="openDiggingCalculations()"
+            >
+                Calculate Price →
+            </button>
+
+        </div>
+
+
+
+        <!-- SCHEMATIC -->
+
+        <div class="service">
+
+            <div class="service-icon">
+                🧱
+            </div>
+
+
+            <h3>
+                Schematic View
+            </h3>
+
+
+            <p>
+                Upload a Litematic file and
+                prepare it for viewing.
+            </p>
+
+
+            <button
+                class="service-button"
+                onclick="openSchematic()"
+            >
+                Open Viewer →
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+</div>
+
+
+
+<!-- =======================================================
+     CALCULATIONS PAGE
+======================================================= -->
+
+<div
+    id="calculationPage"
+    class="page"
+>
+
+
+<section class="calculations">
+
+<div class="container">
+
+
+    <div class="calc-heading">
+
+        <h1>
+            Calculations
+        </h1>
+
+
+        <p>
+            Zentrix DonutSMP pricing tools.
         </p>
 
+    </div>
 
-        <div class="services-grid">
 
 
-            <div class="service-card">
+    <!-- TABS -->
 
-                <div class="service-icon">
-                    🌾
+    <div class="tabs">
+
+
+        <button
+            id="farmTab"
+            class="tab active"
+            onclick="openTab('farms', this)"
+        >
+            🌾 Farms
+        </button>
+
+
+        <button
+            id="diggingTab"
+            class="tab"
+            onclick="openTab('digging', this)"
+        >
+            ⛏️ Digging
+        </button>
+
+
+        <button
+            id="schematicTab"
+            class="tab"
+            onclick="openTab('schematic', this)"
+        >
+            🧱 Schematic
+        </button>
+
+
+    </div>
+
+
+
+    <!-- ===================================================
+         FARM CALCULATIONS
+    ==================================================== -->
+
+    <div
+        id="farms"
+        class="panel active"
+    >
+
+        <div class="card">
+
+
+            <h2>
+                🌾 Farm Price Calculations
+            </h2>
+
+
+            <p>
+                Choose a farm below to view
+                its estimated pricing.
+            </p>
+
+
+
+            <div class="farms">
+
+
+                <div class="farm">
+
+                    <div class="farm-title">
+
+                        <span class="farm-name">
+                            Beginner Kelp Farm
+                        </span>
+
+                        <span class="farm-price">
+                            $43.2M/day
+                        </span>
+
+                    </div>
+
+
+                    <div class="farm-description">
+                        Entry-level DonutSMP farm.
+                    </div>
+
                 </div>
 
-                <h3>
-                    Farm Building
-                </h3>
 
-                <p>
-                    Professional farms designed
-                    and built for DonutSMP.
-                </p>
 
-                <a
-                    href="calculations.html"
-                    class="service-link"
-                >
-                    Farm Calculations →
-                </a>
+                <div class="farm">
+
+                    <div class="farm-title">
+
+                        <span class="farm-name">
+                            Intermediate Kelp Farm
+                        </span>
+
+                        <span class="farm-price">
+                            $190.08M/day
+                        </span>
+
+                    </div>
+
+
+                    <div class="farm-description">
+                        Medium production farm.
+                    </div>
+
+                </div>
+
+
+
+                <div class="farm">
+
+                    <div class="farm-title">
+
+                        <span class="farm-name">
+                            Advanced Kelp Farm
+                        </span>
+
+                        <span class="farm-price">
+                            $518.4M/day
+                        </span>
+
+                    </div>
+
+
+                    <div class="farm-description">
+                        High-output production farm.
+                    </div>
+
+                </div>
+
+
+
+                <div class="farm">
+
+                    <div class="farm-title">
+
+                        <span class="farm-name">
+                            Large Farm Build
+                        </span>
+
+                        <span class="farm-price">
+                            $1.728B/day
+                        </span>
+
+                    </div>
+
+
+                    <div class="farm-description">
+                        Large-scale commercial farm.
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ===================================================
+         DIGGING CALCULATIONS
+    ==================================================== -->
+
+    <div
+        id="digging"
+        class="panel"
+    >
+
+        <div class="card">
+
+
+            <h2>
+                ⛏️ Digging Calculations
+            </h2>
+
+
+            <p>
+                Base price is <strong>$1,000 per block</strong>.
+                Labor adds an additional <strong>5%</strong>.
+            </p>
+
+
+
+            <div class="input-grid">
+
+
+                <div>
+
+                    <label>
+                        Length
+                    </label>
+
+                    <input
+                        id="length"
+                        type="number"
+                        min="0"
+                        placeholder="15"
+                        oninput="calculateDigging()"
+                    >
+
+                </div>
+
+
+
+                <div>
+
+                    <label>
+                        Height
+                    </label>
+
+                    <input
+                        id="height"
+                        type="number"
+                        min="0"
+                        placeholder="30"
+                        oninput="calculateDigging()"
+                    >
+
+                </div>
+
+
+
+                <div>
+
+                    <label>
+                        Width
+                    </label>
+
+                    <input
+                        id="width"
+                        type="number"
+                        min="0"
+                        placeholder="15"
+                        oninput="calculateDigging()"
+                    >
+
+                </div>
+
 
             </div>
 
 
-            <div class="service-card">
 
-                <div class="service-icon">
-                    ⛏️
+            <div class="result">
+
+
+                <div class="row">
+
+                    <span>
+                        Blocks
+                    </span>
+
+                    <strong id="blocks">
+                        0
+                    </strong>
+
                 </div>
 
-                <h3>
-                    Digging
-                </h3>
-
-                <p>
-                    Calculate your digging project
-                    price based on block dimensions.
-                </p>
-
-                <a
-                    href="calculations.html"
-                    class="service-link"
-                >
-                    Digging Calculator →
-                </a>
-
-            </div>
 
 
-            <div class="service-card">
+                <div class="row">
 
-                <div class="service-icon">
-                    🧱
+                    <span>
+                        Base Price
+                    </span>
+
+                    <strong id="basePrice">
+                        $0
+                    </strong>
+
                 </div>
 
-                <h3>
-                    Schematic View
-                </h3>
 
-                <p>
-                    Upload and prepare your
-                    Litematic schematics.
-                </p>
 
-                <a
-                    href="calculations.html"
-                    class="service-link"
-                >
-                    Open Schematic View →
-                </a>
+                <div class="row">
+
+                    <span>
+                        Labor — 5%
+                    </span>
+
+                    <strong id="laborPrice">
+                        $0
+                    </strong>
+
+                </div>
+
+
+
+                <div class="final">
+
+                    <span>
+                        Total Price
+                    </span>
+
+                    <strong id="totalPrice">
+                        $0
+                    </strong>
+
+                </div>
+
 
             </div>
 
@@ -958,93 +2061,466 @@ footer strong {
 
     </div>
 
+
+
+    <!-- ===================================================
+         SCHEMATIC VIEW
+    ==================================================== -->
+
+    <div
+        id="schematic"
+        class="panel"
+    >
+
+        <div class="card">
+
+
+            <h2>
+                🧱 Schematic View
+            </h2>
+
+
+            <p>
+                Upload your Minecraft
+                <strong>.litematic</strong> file.
+            </p>
+
+
+
+            <div class="viewer">
+
+
+                <div>
+
+
+                    <div class="viewer-icon">
+                        🧱
+                    </div>
+
+
+                    <h2>
+                        Litematic Viewer
+                    </h2>
+
+
+                    <p>
+                        Upload a schematic to
+                        prepare it for viewing.
+                        A full 3D renderer can
+                        be connected here later.
+                    </p>
+
+
+
+                    <label
+                        class="upload"
+                        for="file"
+                    >
+                        📁 Choose Litematic
+                    </label>
+
+
+                    <input
+                        id="file"
+                        type="file"
+                        accept=".litematic"
+                        onchange="fileSelected()"
+                    >
+
+
+                    <p id="fileName">
+                        No file selected
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
 </section>
 
+</div>
+
+
+
+<!-- =======================================================
+     FOOTER
+======================================================= -->
 
 <footer>
 
     © 2026
-    <strong>Zentrix Services</strong>
 
-    <br>
+    <strong>
+        Zentrix Services
+    </strong>
 
-    DonutSMP Minecraft Services
+    <br><br>
+
+    DonutSMP Services & Tools
 
 </footer>
 
 
+
 <script>
 
-let statsOpened = false;
 
-function toggleStats() {
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
 
-    const box =
-        document.getElementById("statsBox");
 
-    const arrow =
-        document.getElementById("arrow");
+function showHome() {
 
-    statsOpened = !statsOpened;
+    document
+        .getElementById("home")
+        .classList.add("active");
 
-    if (statsOpened) {
 
-        box.classList.add("open");
+    document
+        .getElementById("calculationPage")
+        .classList.remove("active");
 
-        arrow.style.transform =
-            "rotate(180deg)";
 
-        animateStats();
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-    } else {
-
-        box.classList.remove("open");
-
-        arrow.style.transform =
-            "rotate(0deg)";
-    }
 }
 
 
-function animateStats() {
+
+function showCalculations() {
 
     document
-        .querySelectorAll(".stat-number")
-        .forEach(number => {
+        .getElementById("home")
+        .classList.remove("active");
 
-            const target =
-                Number(number.dataset.target);
 
-            let current = 0;
+    document
+        .getElementById("calculationPage")
+        .classList.add("active");
 
-            const step =
-                Math.max(
-                    1,
-                    Math.ceil(target / 50)
-                );
 
-            const timer =
-                setInterval(() => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-                    current += step;
+}
 
-                    if (current >= target) {
 
-                        current = target;
+/* =========================================================
+   SERVICES SCROLL
+========================================================= */
 
-                        clearInterval(timer);
-                    }
 
-                    number.textContent =
-                        current.toLocaleString();
+function scrollToServices() {
 
-                }, 25);
-
+    document
+        .getElementById("services")
+        .scrollIntoView({
+            behavior: "smooth"
         });
 
 }
 
+
+/* =========================================================
+   OPEN FARM CALCULATOR
+========================================================= */
+
+
+function openFarmCalculations() {
+
+    showCalculations();
+
+
+    setTimeout(() => {
+
+        const button =
+            document.getElementById(
+                "farmTab"
+            );
+
+        openTab(
+            "farms",
+            button
+        );
+
+    }, 100);
+
+}
+
+
+/* =========================================================
+   OPEN DIGGING CALCULATOR
+========================================================= */
+
+
+function openDiggingCalculations() {
+
+    showCalculations();
+
+
+    setTimeout(() => {
+
+        const button =
+            document.getElementById(
+                "diggingTab"
+            );
+
+        openTab(
+            "digging",
+            button
+        );
+
+    }, 100);
+
+}
+
+
+/* =========================================================
+   OPEN SCHEMATIC
+========================================================= */
+
+
+function openSchematic() {
+
+    showCalculations();
+
+
+    setTimeout(() => {
+
+        const button =
+            document.getElementById(
+                "schematicTab"
+            );
+
+        openTab(
+            "schematic",
+            button
+        );
+
+    }, 100);
+
+}
+
+
+/* =========================================================
+   CALCULATION TABS
+========================================================= */
+
+
+function openTab(
+    tabName,
+    clickedButton
+) {
+
+
+    document
+        .querySelectorAll(".panel")
+        .forEach(panel => {
+
+            panel.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    document
+        .querySelectorAll(".tab")
+        .forEach(tab => {
+
+            tab.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    document
+        .getElementById(tabName)
+        .classList.add("active");
+
+
+    clickedButton
+        .classList.add("active");
+
+}
+
+
+/* =========================================================
+   DIGGING CALCULATOR
+========================================================= */
+
+
+function calculateDigging() {
+
+
+    const length =
+        Number(
+            document.getElementById(
+                "length"
+            ).value
+        ) || 0;
+
+
+    const height =
+        Number(
+            document.getElementById(
+                "height"
+            ).value
+        ) || 0;
+
+
+    const width =
+        Number(
+            document.getElementById(
+                "width"
+            ).value
+        ) || 0;
+
+
+    /*
+        Example:
+
+        15 × 30 × 15
+        = 6,750 blocks
+
+        6,750 × $1,000
+        = $6,750,000
+
+        5% labor
+        = $337,500
+
+        Total
+        = $7,087,500
+    */
+
+
+    const blocks =
+        length *
+        height *
+        width;
+
+
+    const basePrice =
+        blocks * 1000;
+
+
+    const labor =
+        basePrice * 0.05;
+
+
+    const total =
+        basePrice + labor;
+
+
+
+    document
+        .getElementById("blocks")
+        .textContent =
+            blocks.toLocaleString();
+
+
+    document
+        .getElementById("basePrice")
+        .textContent =
+            "$" +
+            basePrice.toLocaleString();
+
+
+    document
+        .getElementById("laborPrice")
+        .textContent =
+            "$" +
+            labor.toLocaleString();
+
+
+    document
+        .getElementById("totalPrice")
+        .textContent =
+            "$" +
+            total.toLocaleString();
+
+}
+
+
+/* =========================================================
+   SCHEMATIC FILE
+========================================================= */
+
+
+function fileSelected() {
+
+
+    const fileInput =
+        document.getElementById(
+            "file"
+        );
+
+
+    const fileName =
+        document.getElementById(
+            "fileName"
+        );
+
+
+    if (
+        fileInput.files &&
+        fileInput.files.length > 0
+    ) {
+
+        fileName.textContent =
+            "Selected: " +
+            fileInput.files[0].name;
+
+    } else {
+
+        fileName.textContent =
+            "No file selected";
+
+    }
+
+}
+
+
+/* =========================================================
+   DEFAULT CALCULATOR EXAMPLE
+========================================================= */
+
+document
+    .getElementById("length")
+    .value = 15;
+
+
+document
+    .getElementById("height")
+    .value = 30;
+
+
+document
+    .getElementById("width")
+    .value = 15;
+
+
+calculateDigging();
+
 </script>
+
 
 </body>
 </html>
