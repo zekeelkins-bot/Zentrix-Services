@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>Zentrix Services - Litematic Viewer</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Zentrix Services | Litematic Viewer</title>
 
     <style>
         * {
@@ -16,30 +19,40 @@
         body {
             margin: 0;
             padding: 0;
-            width: 100%;
             min-height: 100%;
-            background: #080808;
+            background: #070707;
             color: white;
             font-family: Arial, Helvetica, sans-serif;
         }
 
+        body {
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
         header {
+            height: 70px;
             width: 100%;
-            padding: 18px 20px;
-            background: #0d0d0d;
-            border-bottom: 1px solid #292929;
 
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+
+            padding: 0 22px;
+
+            background: #0d0d0d;
+            border-bottom: 1px solid #272727;
 
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 1000;
         }
 
         .logo {
-            font-size: 21px;
+            font-size: 22px;
             font-weight: 900;
             letter-spacing: 1px;
         }
@@ -49,22 +62,35 @@
         }
 
         .online {
-            font-size: 12px;
-            color: #70ff8b;
-            background: #102016;
-            border: 1px solid #245d31;
-            padding: 7px 11px;
+            padding: 7px 12px;
             border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            color: #6dff8a;
+            background: #102016;
+            border: 1px solid #285d35;
         }
+
+        /* =========================
+           HERO
+        ========================= */
 
         .hero {
             text-align: center;
-            padding: 40px 18px 25px;
+            padding: 45px 20px 30px;
         }
 
         .hero h1 {
             margin: 0 0 12px;
-            font-size: clamp(32px, 8vw, 58px);
+
+            font-size: clamp(
+                32px,
+                8vw,
+                60px
+            );
+
             font-weight: 900;
         }
 
@@ -73,98 +99,216 @@
         }
 
         .hero p {
-            margin: auto;
             max-width: 700px;
+            margin: auto;
+
             color: #999;
+
             line-height: 1.6;
+            font-size: 15px;
         }
 
-        .viewer-container {
+        /* =========================
+           VIEWER CARD
+        ========================= */
+
+        .viewer-card {
             width: calc(100% - 24px);
-            max-width: 1200px;
+            max-width: 1250px;
+
             margin: 0 auto 35px;
 
             background: #101010;
+
             border: 1px solid #292929;
-            border-radius: 16px;
+            border-radius: 18px;
 
             overflow: hidden;
 
             box-shadow:
-                0 20px 70px rgba(0,0,0,.5);
+                0 20px 80px rgba(0, 0, 0, 0.55);
         }
 
-        .viewer-title {
-            padding: 18px 20px;
+        .viewer-header {
+            padding: 20px;
+
+            background: #111;
+
             border-bottom: 1px solid #292929;
         }
 
-        .viewer-title h2 {
-            margin: 0 0 6px;
-            font-size: 20px;
+        .viewer-header h2 {
+            margin: 0 0 7px;
+
+            font-size: 21px;
         }
 
-        .viewer-title p {
+        .viewer-header p {
             margin: 0;
+
             color: #888;
+
             font-size: 13px;
         }
 
-        /*
-        =========================================
-        REAL LITEMATIC VIEWER
-        =========================================
-        */
+        /* =========================
+           REAL LITEMATIC VIEWER
+        ========================= */
 
-        .viewer-frame {
+        .viewer-wrapper {
             width: 100%;
             height: 750px;
-            border: 0;
+
+            background: #111;
+
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+
             display: block;
+
+            border: none;
+
             background: #111;
         }
 
-        .instructions {
-            width: calc(100% - 24px);
-            max-width: 1200px;
+        /* =========================
+           INFO
+        ========================= */
 
-            margin: 0 auto 35px;
+        .info-grid {
+            width: calc(100% - 24px);
+            max-width: 1250px;
+
+            margin: 0 auto 40px;
 
             display: grid;
+
             grid-template-columns:
                 repeat(3, 1fr);
 
             gap: 15px;
         }
 
-        .card {
+        .info-card {
             background: #101010;
+
             border: 1px solid #292929;
-            border-radius: 14px;
-            padding: 20px;
+
+            border-radius: 15px;
+
+            padding: 22px;
         }
 
-        .card-icon {
-            font-size: 30px;
+        .info-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .info-card h3 {
+            margin: 0 0 8px;
+
+            font-size: 17px;
+        }
+
+        .info-card p {
+            margin: 0;
+
+            color: #888;
+
+            line-height: 1.5;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           HOW TO
+        ========================= */
+
+        .how-to {
+            width: calc(100% - 24px);
+            max-width: 1250px;
+
+            margin: 0 auto 40px;
+
+            background: #101010;
+
+            border: 1px solid #292929;
+
+            border-radius: 15px;
+
+            padding: 25px;
+        }
+
+        .how-to h2 {
+            margin: 0 0 18px;
+        }
+
+        .steps {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+        .step {
+            padding: 17px;
+
+            background: #171717;
+
+            border-radius: 12px;
+
+            border: 1px solid #282828;
+        }
+
+        .number {
+            width: 32px;
+            height: 32px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #ff2020;
+
+            border-radius: 50%;
+
+            font-weight: 900;
+
             margin-bottom: 10px;
         }
 
-        .card h3 {
-            margin: 0 0 8px;
+        .step h3 {
+            margin: 0 0 7px;
         }
 
-        .card p {
+        .step p {
             margin: 0;
+
             color: #888;
+
             font-size: 13px;
             line-height: 1.5;
         }
 
+        /* =========================
+           FOOTER
+        ========================= */
+
         footer {
+            padding: 35px 20px;
+
             text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid #222;
+
             color: #666;
+
+            border-top: 1px solid #222;
+
             font-size: 13px;
         }
 
@@ -172,42 +316,94 @@
             color: white;
         }
 
-        @media (max-width: 700px) {
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
 
             header {
-                padding: 15px;
+                height: 62px;
+
+                padding: 0 14px;
             }
 
             .logo {
-                font-size: 18px;
+                font-size: 17px;
+            }
+
+            .online {
+                font-size: 10px;
+                padding: 6px 9px;
             }
 
             .hero {
-                padding: 32px 15px 22px;
+                padding: 32px 15px 24px;
             }
 
-            .viewer-container {
-                width: calc(100% - 12px);
-                border-radius: 12px;
+            .hero h1 {
+                font-size: 34px;
             }
 
-            .viewer-frame {
-                height: 650px;
+            .hero p {
+                font-size: 14px;
             }
 
-            .instructions {
+            .viewer-card {
+                width: calc(100% - 10px);
+
+                border-radius: 13px;
+            }
+
+            .viewer-header {
+                padding: 16px;
+            }
+
+            .viewer-wrapper {
+                height: 680px;
+            }
+
+            .info-grid {
                 width: calc(100% - 20px);
+
                 grid-template-columns: 1fr;
             }
 
-            .card {
-                padding: 18px;
+            .how-to {
+                width: calc(100% - 20px);
+
+                padding: 20px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           SMALL PHONES
+        ========================= */
+
+        @media (max-width: 400px) {
+
+            .viewer-wrapper {
+                height: 620px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
             }
         }
     </style>
 </head>
 
+
 <body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
 
 <header>
 
@@ -222,6 +418,10 @@
 </header>
 
 
+<!-- =========================
+     HERO
+========================= -->
+
 <section class="hero">
 
     <h1>
@@ -229,109 +429,197 @@
     </h1>
 
     <p>
-        Upload your Minecraft Litematica schematic and
-        view your build in 3D directly from your phone
-        or computer.
+        Upload your Minecraft Litematica schematic
+        and explore your build in 3D directly from
+        your phone or computer.
     </p>
 
 </section>
 
 
-<div class="viewer-container">
+<!-- =========================
+     VIEWER
+========================= -->
 
-    <div class="viewer-title">
+<section class="viewer-card">
+
+    <div class="viewer-header">
 
         <h2>
-            🧱 Zentrix 3D Schematic Viewer
+            🧱 Zentrix Schematic Viewer
         </h2>
 
         <p>
-            Upload a .litematic file using the viewer below.
+            Select a .litematic file inside the viewer below.
         </p>
 
     </div>
 
 
-    <!--
-        REAL LITEMATIC VIEWER
-    -->
+    <div class="viewer-wrapper">
 
-    <iframe
-        class="viewer-frame"
-        src="https://undecentions.github.io/litematic-viewer/"
-        title="Zentrix Litematic 3D Viewer"
-        allowfullscreen>
-    </iframe>
-
-</div>
-
-
-<section class="instructions">
-
-    <div class="card">
-
-        <div class="card-icon">
-            📱
-        </div>
-
-        <h3>
-            Phone Support
-        </h3>
-
-        <p>
-            The viewer supports touch controls,
-            so you can use it directly from your
-            Android or iPhone.
-        </p>
-
-    </div>
-
-
-    <div class="card">
-
-        <div class="card-icon">
-            🧱
-        </div>
-
-        <h3>
-            Litematic Files
-        </h3>
-
-        <p>
-            Upload your .litematic schematic and
-            view the Minecraft structure in 3D.
-        </p>
-
-    </div>
-
-
-    <div class="card">
-
-        <div class="card-icon">
-            🔄
-        </div>
-
-        <h3>
-            Explore Your Build
-        </h3>
-
-        <p>
-            Rotate, move and zoom around your
-            schematic to inspect the build.
-        </p>
+        <iframe
+            src="https://endingcredits.github.io/litematic-viewer/"
+            title="Zentrix Litematic 3D Viewer"
+            allow="fullscreen"
+            loading="eager">
+        </iframe>
 
     </div>
 
 </section>
 
 
+<!-- =========================
+     INFO CARDS
+========================= -->
+
+<section class="info-grid">
+
+
+    <div class="info-card">
+
+        <div class="info-icon">
+            📱
+        </div>
+
+        <h3>
+            Mobile Friendly
+        </h3>
+
+        <p>
+            Designed to work on Android phones,
+            iPhones, tablets and computers.
+        </p>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <div class="info-icon">
+            🧱
+        </div>
+
+        <h3>
+            Litematic Support
+        </h3>
+
+        <p>
+            Load Minecraft .litematic schematic
+            files directly into the 3D viewer.
+        </p>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <div class="info-icon">
+            🔍
+        </div>
+
+        <h3>
+            Explore Builds
+        </h3>
+
+        <p>
+            Rotate, pan, zoom and move around
+            your Minecraft build.
+        </p>
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     HOW TO USE
+========================= -->
+
+<section class="how-to">
+
+    <h2>
+        How to use it
+    </h2>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="number">
+                1
+            </div>
+
+            <h3>
+                Upload
+            </h3>
+
+            <p>
+                Tap the Select file(s) button
+                and choose your .litematic file.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                2
+            </div>
+
+            <h3>
+                Load
+            </h3>
+
+            <p>
+                The viewer reads the schematic
+                and creates the 3D Minecraft build.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="number">
+                3
+            </div>
+
+            <h3>
+                Explore
+            </h3>
+
+            <p>
+                Use touch controls on your phone
+                or mouse controls on your computer.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
 <footer>
 
-    <strong>Zentrix Services</strong>
+    <strong>
+        Zentrix Services
+    </strong>
 
     <br><br>
 
-    Minecraft Services &bull; Litematic Tools
+    Minecraft Services • Litematic Tools
 
 </footer>
 
